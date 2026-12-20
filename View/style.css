@@ -1,0 +1,641 @@
+/* GTA 6 Vice City Palette & Theme Variables */
+:root {
+  --vc-magenta: #e60f97;
+  --vc-coral:   #fe5871;
+  --vc-orange:  #ff9752;
+  --vc-gold:    #ffc342;
+  --vc-yellow:  #ffe875;
+
+  /* Supporting neutrals that blend with the palette */
+  --bg-page:    #fffbe8;   /* Soft warm tint of --vc-yellow for readability */
+  --bg-card:    #ffffff;
+  --dark:       #1e1128;   /* Deep sunset plum-black instead of flat gray */
+  --dark-soft:  #2f1c3d;
+  --gradient:   linear-gradient(90deg, var(--vc-magenta) 0%, var(--vc-coral) 50%, var(--vc-orange) 100%);
+  --gradient-soft: linear-gradient(135deg, rgba(255, 232, 117, 0.28), rgba(255, 195, 66, 0.14));
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  color: var(--dark);
+  background: var(--bg-page);
+}
+body::before {
+  content: "";
+  position: fixed; /* stays in place while scrolling */
+  inset: 0;
+  background-image: url("bg.jpg");
+  background-repeat: no-repeat;
+  background-size: auto; /* tweak to zoom the lines in/out */
+  opacity: 0.03;
+  pointer-events: none; /* so it never blocks clicking links/buttons */
+  z-index: -1;
+}
+a { color: inherit; text-decoration: none; }
+
+/* Header with Vice City sunset gradient */
+header {
+  width: 100%;
+  height: 72px;
+  margin: 0;
+  padding: 10px 25px;
+  display: flex;
+  align-items: center;
+  background: var(--gradient);
+  color: white;
+  box-shadow: 0 3px 12px rgba(230, 15, 151, 0.25);
+  z-index: 1002;
+}
+#topbar {
+  top:0;
+  position: sticky;
+  z-index: 1000;
+}
+#des {
+  margin-left: 60px;
+  display: flex;
+  align-items: center;
+  font-weight: bold;
+  font-size: 14px;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.18);
+}
+
+.logo {
+  padding: 7px 14px;
+  background: var(--dark);
+  color: white;
+  font-size: 22px;
+  font-weight: bold;
+  border-radius: 4px;
+  letter-spacing: 0.5px;
+}
+
+.logo span {
+  color: var(--vc-yellow);
+}
+
+.social-icons {
+  display: flex;
+  gap: 8px;
+  margin-left: auto;
+}
+
+.social-icons a {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--dark);
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.social-icons a:hover {
+  transform: translateY(-2px);
+}
+
+.social-icons .facebook { fill: white; background: var(--dark); }
+.social-icons .facebook:hover { background-color: #316FF6; }
+
+.social-icons .instagram { fill: var(--dark); stroke: white; background: var(--dark); }
+.social-icons .instagram:hover { background-color: var(--vc-magenta); fill: var(--vc-magenta); }
+
+.social-icons .x-social { fill: white; background: var(--dark); }
+.social-icons .x-social:hover { background-color: #000000; }
+
+.contact {
+  margin: 0 30px 0 15px;
+  text-align: center;
+  font-size: 13px;
+  font-weight: bold;
+}
+
+.search {
+  display: flex;
+  height: 34px;
+  background: white;
+  border-radius: 4px;
+  overflow: hidden;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+}
+
+.search input {
+  width: 170px;
+  padding: 7px 10px;
+  border: 0;
+  font: inherit;
+  color: var(--dark);
+  outline: none;
+}
+
+.search button {
+  width: 36px;
+  border: 0;
+  background: var(--vc-magenta);
+  color: white;
+  font-size: 19px;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.search button:hover {
+  background: var(--dark);
+}
+
+/* Navigation bar */
+nav {
+  width: 100%;
+  margin: 0;
+  padding: 0 25px;
+  background: var(--dark);
+  display: flex;
+  align-items: center;
+  z-index: 1000;
+}
+
+nav a {
+  display: inline-block;
+  margin-right: 4px;
+  padding: 10px 16px;
+  background: transparent;
+  color: var(--vc-yellow);
+  font-size: 14px;
+  font-weight: bold;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+nav a:hover {
+  background: var(--vc-magenta);
+  color: white;
+}
+
+/* Main Layout: three-card grid + right categories sidebar */
+main {
+  width: 100%;
+  min-height: 650px;
+  margin: 0;
+  display: grid;
+  grid-template-columns: 1fr 180px;
+  z-index: 1;
+
+}
+
+.articles {
+  padding: 36px 28px;
+}
+
+h1 {
+  margin: 0 0 24px;
+  font-size: 34px;
+  color: var(--dark);
+  border-left: 6px solid var(--vc-magenta);
+  padding-left: 12px;
+}
+
+.news-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+}
+
+.card {
+  background: var(--bg-card);
+  border-radius: 6px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 195, 66, 0.45);
+  box-shadow: 0 4px 12px rgba(30, 17, 40, 0.08);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  border-color: var(--vc-magenta);
+  box-shadow: 0 8px 20px rgba(230, 15, 151, 0.18);
+  position : relative;
+}
+
+.card img {
+  width: 100%;
+  height: 215px;
+  display: block;
+  object-fit: cover;
+  object-position: center;
+  background: var(--dark-soft);
+}
+
+.card h2 {
+  margin: 12px 14px 8px;
+  font-size: 17px;
+  line-height: 1.35;
+  color: var(--dark);
+  transition: color 0.2s ease;
+}
+
+.card p {
+  margin: 0 14px 14px;
+  color: var(--vc-magenta);
+  font-size: 11px;
+  font-weight: bold;
+  letter-spacing: 0.4px;
+}
+
+.card:hover h2 {
+  color: var(--vc-magenta);
+}
+
+/* Categories Dropdown */
+.categories {
+  align-self: start;
+  margin-top: -38px; /* Aligns cleanly with the dark nav bar */
+  background: var(--vc-gold);
+  box-shadow: -2px 4px 10px rgba(30, 17, 40, 0.12);
+  position: sticky;
+  top:72px;
+  z-index: 1001;
+}
+
+.categories h2 {
+  margin: 0;
+  padding: 10px 14px;
+  font-size: 16px;
+  text-align: center;
+  color: var(--dark);
+  cursor: default;
+  white-space: nowrap;
+}
+
+.categories h2 span {
+  display: inline-block;
+  margin-left: 5px;
+  font-size: 12px;
+  transition: transform 0.2s ease;
+}
+
+.category-menu {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  left: 0;
+  display: grid;
+  gap: 2px;
+  max-height: 0;
+  overflow: hidden;
+  padding: 0 10px;
+  background: var(--vc-gold);
+  opacity: 0;
+  visibility: hidden;
+  transition: max-height 0.25s ease, padding 0.25s ease, opacity 0.2s ease, visibility 0.2s ease;
+}
+
+.categories:hover .category-menu,
+.categories:focus-within .category-menu {
+  max-height: 360px;
+  padding: 0 10px 12px;
+  opacity: 1;
+  visibility: visible;
+}
+
+.categories:hover h2 span,
+.categories:focus-within h2 span {
+  transform: rotate(180deg);
+}
+
+.category-menu a {
+  display: block;
+  padding: 9px;
+  background: var(--bg-card);
+  color: var(--dark);
+  text-align: center;
+  font-size: 13px;
+  font-weight: bold;
+  border-radius: 3px;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.category-menu a:hover,
+.category-menu a:focus {
+  background: var(--vc-magenta);
+  color: white;
+}
+
+/* Footer */
+footer {
+  width: 100%;
+  margin: 0;
+  padding: 22px 25px;
+  background: var(--dark);
+  border-top: 4px solid;
+  border-image: var(--gradient) 1;
+  color: var(--vc-yellow);
+  text-align: center;
+  font-size: 13px;
+}
+
+footer p { margin: 5px; }
+
+/* Single article page styles */
+.back-link {
+  display: inline-block;
+  margin-bottom: 14px;
+  color: var(--vc-magenta);
+  font-size: 13px;
+  font-weight: bold;
+}
+
+.back-link:hover {
+  text-decoration: underline;
+}
+
+.article-meta {
+  margin: 0 0 8px;
+  color: var(--vc-coral);
+  font-size: 12px;
+  font-weight: bold;
+  text-transform: uppercase;
+}
+
+#full-article {
+  background: var(--bg-card);
+  padding: 28px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 195, 66, 0.45);
+  box-shadow: 0 4px 14px rgba(30, 17, 40, 0.08);
+}
+
+#full-article h1 {
+  margin-bottom: 18px;
+  line-height: 1.2;
+  border-left: none;
+  padding-left: 0;
+}
+
+.article-banner {
+  width: 100%;
+  max-height: 440px;
+  margin-bottom: 24px;
+  display: block;
+  object-fit: cover;
+  object-position: center;
+  background: var(--dark-soft);
+  border-radius: 6px;
+}
+
+.article-body p {
+  margin: 0 0 16px;
+  font-size: 15px;
+  line-height: 1.65;
+  color: #2b1f33;
+}
+
+.article-body h2 {
+  margin: 24px 0 10px;
+  font-size: 20px;
+  color: var(--vc-magenta);
+}
+
+/* Mobile Layout */
+@media (max-width: 700px) {
+  header {
+    height: auto;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 12px 16px;
+  }
+
+  #des {
+    margin-left: 0;
+    width: 100%;
+  }
+
+  .social-icons { margin-left: auto; }
+  .contact { margin: 0 10px; }
+  .search input { width: 150px; }
+
+  nav { padding: 0 10px; }
+
+  main {
+    grid-template-columns: 1fr;
+  }
+
+  .articles { padding: 24px 16px; }
+  .news-grid { grid-template-columns: 1fr; gap: 20px; }
+
+  .card img {
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+  }
+
+  .categories {
+    margin-top: 0;
+    padding: 0;
+  }
+
+  .categories h2 { padding: 14px; }
+
+  .category-menu {
+    position: static;
+    grid-template-columns: repeat(2, 1fr);
+    max-height: none;
+    padding: 0 8px 10px;
+    opacity: 1;
+    visibility: visible;
+  }
+
+  .categories:hover .category-menu,
+  .categories:focus-within .category-menu {
+    padding: 0 8px 10px;
+  }
+
+  .categories h2 span { display: none; }
+
+  #full-article { padding: 18px; }
+  #full-article h1 { font-size: 26px; }
+}
+/* ========== JOSEPH CODE: Offers page styles ========== */
+.offers-main { display: block; min-height: 650px; }
+.offers-content { width: 100%; padding: 40px 28px 55px; }
+.offers-intro { margin: -12px 0 28px; color: #5a4866; font-size: 14px; }
+.offers-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; }
+
+.offer-card {
+  display: block;
+  overflow: hidden;
+  background: var(--bg-card);
+  border: 1px solid rgba(255, 195, 66, 0.45);
+  border-radius: 6px;
+  box-shadow: 0 4px 12px rgba(30, 17, 40, 0.08);
+  transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease;
+}
+.offer-card:hover, .offer-card:focus-visible {
+  transform: translateY(-5px);
+  border-color: var(--vc-magenta);
+  box-shadow: 0 10px 24px rgba(230, 15, 151, 0.18);
+  outline: none;
+}
+.offer-card img { display: block; width: 100%; height: 215px; object-fit: cover; background: var(--dark-soft); }
+.offer-card-info { padding: 16px 17px 18px; }
+.offer-kicker { margin: 0 0 8px; color: var(--vc-magenta); font-size: 10px; font-weight: bold; letter-spacing: .8px; }
+.offer-card h2 { margin: 0 0 16px; font-size: 19px; line-height: 1.3; color: var(--dark); }
+.offer-card-link { color: #5a4866; font-size: 13px; font-weight: bold; }
+.offer-card:hover .offer-card-link { color: var(--vc-magenta); }
+
+.offers-back { margin-bottom: 18px; }
+.game-details { max-width: 1000px; }
+.game-detail-heading { display: grid; grid-template-columns: minmax(220px, 38%) 1fr; gap: 25px; align-items: center; margin: 12px 0 32px; }
+.game-detail-heading img { width: 100%; height: 250px; object-fit: cover; background: var(--dark-soft); border-radius: 6px; }
+.game-detail-heading h2 { margin: 0 0 10px; font-size: 27px; color: var(--dark); }
+.game-detail-heading p:last-child { color: #5a4866; line-height: 1.6; }
+
+.platform-title { margin: 0 0 14px; font-size: 21px; color: var(--dark); }
+.platform-list { border-top: 1px solid rgba(255, 195, 66, 0.55); }
+.platform-row {
+  display: grid;
+  grid-template-columns: minmax(150px, 1fr) 110px 125px;
+  gap: 18px;
+  align-items: center;
+  padding: 17px 14px;
+  border-bottom: 1px solid rgba(255, 195, 66, 0.4);
+  background: var(--bg-card);
+  transition: background .2s ease;
+}
+.platform-row:hover { background: rgba(255, 232, 117, 0.2); }
+.platform-info { display: grid; gap: 5px; }
+.platform-info strong { font-size: 14px; color: var(--dark); }
+.platform-info span { color: #5a4866; font-size: 12px; }
+.platform-price { color: var(--vc-magenta); font-size: 17px; }
+.store-link {
+  justify-self: end;
+  padding: 9px 13px;
+  background: var(--dark);
+  color: var(--vc-yellow);
+  font-size: 12px;
+  font-weight: bold;
+  border-radius: 4px;
+  transition: background-color .2s ease, color .2s ease;
+}
+.store-link:hover, .store-link:focus-visible { background: var(--vc-magenta); color: white; }
+.price-note { margin-top: 16px; color: #5a4866; font-size: 12px; line-height: 1.5; }
+.offers-empty { color: #5a4866; }
+
+@media (max-width: 900px) {
+  .offers-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 700px) {
+  .offers-content { padding: 28px 18px 40px; }
+  .offers-grid { grid-template-columns: 1fr; gap: 20px; }
+  .offer-card img { height: 220px; }
+  .game-detail-heading { grid-template-columns: 1fr; gap: 15px; }
+  .game-detail-heading img { height: auto; max-height: 260px; }
+  .game-detail-heading h2 { font-size: 23px; }
+  .platform-row { grid-template-columns: 1fr auto; gap: 10px; padding: 14px 9px; }
+  .platform-info { grid-column: 1; }
+  .platform-price { grid-column: 2; grid-row: 1; }
+  .store-link { grid-column: 1 / -1; justify-self: stretch; text-align: center; }
+}
+/* ========== JOSEPH CODE END ========== */
+/* ---------- Login & Sign Up Pages ---------- */
+.auth-main {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 50px 20px;
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 420px;
+  background: var(--bg-card);
+  padding: 28px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 195, 66, 0.5);
+  box-shadow: 0 6px 20px rgba(30, 17, 40, 0.1);
+}
+
+.auth-card h1 {
+  margin: 0 0 18px;
+  font-size: 26px;
+  border-left: none;
+  padding-left: 0;
+}
+
+.auth-error {
+  margin: 0 0 14px;
+  padding: 10px 12px;
+  border-radius: 4px;
+  background: rgba(254, 88, 113, 0.15);
+  color: #b00046;
+  font-size: 13px;
+  font-weight: bold;
+}
+
+#login-form,
+#signup-form {
+  display: grid;
+  gap: 14px;
+}
+
+#login-form label,
+#signup-form label {
+  display: grid;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: bold;
+  color: var(--dark);
+}
+
+#login-form input,
+#signup-form input {
+  padding: 10px 12px;
+  border: 1px solid rgba(30, 17, 40, 0.2);
+  border-radius: 4px;
+  font: inherit;
+  outline: none;
+}
+
+#login-form input:focus,
+#signup-form input:focus {
+  border-color: var(--vc-magenta);
+}
+
+.auth-submit {
+  margin-top: 6px;
+  padding: 12px;
+  border: 0;
+  border-radius: 4px;
+  background: var(--dark);
+  color: var(--vc-yellow);
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.auth-submit:hover {
+  background: var(--vc-magenta);
+  color: white;
+}
+
+.auth-switch {
+  margin: 18px 0 0;
+  text-align: center;
+  font-size: 13px;
+  color: #5a4866;
+}
+
+.auth-switch a {
+  color: var(--vc-magenta);
+  font-weight: bold;
+}
+
+.auth-switch a:hover {
+  text-decoration: underline;
+}
+#logout-nav{
+  margin-left : auto;
+  margin-right: 180px;
+}

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sign Up | GamersRest</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<header>
+    <a class="logo" href="index.html">GAMERS<span>REST</span></a>
+    <p id="des">Compact gaming news - Filtered to save your time</p>
+</header>
+
+<nav>
+    <a href="offers.html">Offers</a>
+    <a href="index.html#articles">Articles</a>
+    <a href="login.html" id="login-nav">Login</a>
+</nav>
+
+<main class="auth-main">
+    <section class="auth-card">
+        <h1>Create Account</h1>
+        <pre id="auth-error" class="auth-error" hidden="hidden"></pre>
+
+        <form id="signup-form" novalidate="novalidate">
+            <label for="signup-username">
+                Username
+                <input type="text" id="signup-username" placeholder="e.g. user1234" />
+            </label>
+
+            <label for="signup-email">
+                Email
+                <input type="email" id="signup-email" placeholder="you@example.com" />
+            </label>
+
+            <label for="signup-password">
+                Password
+                <input type="password" id="signup-password" placeholder="At least 6 characters" />
+            </label>
+
+            <label for="signup-confirm">
+                Confirm Password
+                <input type="password" id="signup-confirm" placeholder="Repeat your password" />
+            </label>
+
+            <button type="submit" class="auth-submit">Sign Up</button>
+        </form>
+
+        <p class="auth-switch">Already have an account? <a href="login.html">Login</a></p>
+    </section>
+</main>
+
+<footer>
+    <p>GamersRest - gaming news in one simple place.</p>
+</footer>
+<script src="script.js"></script>
+</body>
+</html>

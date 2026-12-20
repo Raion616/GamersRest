@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Login | GamersRest</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<header>
+    <a class="logo" href="index.html">GAMERS<span>REST</span></a>
+    <p id="des">Compact gaming news - Filtered to save your time</p>
+</header>
+
+<nav>
+    <a href="offers.html">Offers</a>
+    <a href="index.html#articles">Articles</a>
+    <a href="signup.html" id="login-nav">Sign Up</a>
+</nav>
+
+<main class="auth-main">
+    <section class="auth-card">
+        <h1>Login</h1>
+        <p id="auth-error" class="auth-error" hidden="hidden"></p>
+
+        <form id="login-form">
+            <label for="login-username">
+                Username
+                <input type="text" id="login-username" placeholder="Enter your username" />
+            </label>
+
+            <label for="login-password">
+                Password
+                <input type="password" id="login-password" placeholder="Enter your password" />
+            </label>
+
+            <button type="submit" class="auth-submit" id="loginSub">Login</button>
+        </form>
+
+        <p class="auth-switch">Don't have an account? <a href="signup.html">Sign Up</a></p>
+    </section>
+</main>
+
+<footer>
+    <p>GamersRest - gaming news in one simple place.</p>
+</footer>
+<script src="script.js"></script>
+</body>
+</html>
