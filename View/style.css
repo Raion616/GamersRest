@@ -639,3 +639,76 @@ footer p { margin: 5px; }
   margin-left : auto;
   margin-right: 180px;
 }
+@media (max-width: 768px) {
+  /* 1. Put logo and search bar on one compact row */
+  header,
+  .top-bar {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 8px 12px;
+  }
+
+  /* 2. Hide tagline & social icons on mobile to save height */
+  .tagline,
+  .social-icons {
+    display: none;
+  }
+
+  /* 3. Shrink the logo badge */
+  .logo {
+    font-size: 1rem;
+    padding: 6px 10px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  /* 4. Make the search bar compact and flexible */
+  .search-form {
+    display: flex;
+    align-items: stretch;
+    flex: 1;
+    min-width: 0;
+    max-width: 220px;
+    border-radius: 6px;
+    overflow: hidden;
+  }
+
+  .search-form input {
+    flex: 1;
+    width: 100%;
+    min-width: 0;
+    padding: 7px 10px;
+    border: none;
+    outline: none;
+    font-size: 0.875rem;
+    border-radius: 0;
+  }
+
+  .search-form button {
+    flex-shrink: 0;
+    padding: 0 12px;
+    border: none;
+    border-radius: 0;
+    background: #ec158b;
+    color: #fff;
+    cursor: pointer;
+  }
+
+  /* 5. Tighten the dark navigation bar */
+  nav,
+  .nav-bar {
+    display: flex;
+    justify-content: space-around;
+    padding: 8px 10px;
+    gap: 8px;
+  }
+
+  nav a,
+  .nav-bar a {
+    font-size: 0.9rem;
+    padding: 4px 6px;
+  }
+}
